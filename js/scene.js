@@ -182,7 +182,7 @@
     }
 
     function pump(px, k, sc) {
-      var gy = layers[k](px) + 6 * u, t = sc * u, M = P.metal, ML = P.metalLit, S = P.stream[0];
+      var gy = layers[k](px) + 6 * u, t = sc * u, M = P.metal, ML = P.metalLit, S = P.stream[1];
       return '<g transform="translate(' + f(px) + ' ' + f(gy) + ') scale(' + f(t) + ')" stroke-linecap="round" stroke-linejoin="round">' +
         '<ellipse cx="-6" cy="4" rx="52" ry="5" fill="' + P.roof + '" opacity=".3"/>' +
         '<path d="M-44 3-38-5H26l6 8Z" fill="' + ML + '"/><rect x="-44" y="3" width="76" height="5" fill="' + M + '"/>' +
@@ -194,7 +194,7 @@
         '<circle cx="3" cy="-85" r="3.200" fill="' + ML + '"/><circle cx="59" cy="-56.500" r="5" fill="' + M + '"/>' +
         '<path d="M-5-54h-13a7 7 0 0 0-7 7v4" fill="none" stroke="' + M + '" stroke-width="6.400" stroke-linecap="butt"/><path d="M-28.500-43h7" stroke="' + M + '" stroke-width="2.400"/>' +
         '<path class="drip" d="M-25-41V-13" fill="none" stroke="' + S + '" stroke-width="2.600" stroke-dasharray="7 4"/>' +
-        '<path d="M-37-14h24l-3.500 15h-17Z" fill="' + S + '"/><ellipse cx="-25" cy="-14" rx="12" ry="2.600" fill="' + P.ripple + '"/><path d="M-37-14q12-13 24 0" fill="none" stroke="' + M + '" stroke-width="1.400"/>' +
+        '<path d="M-37-14h24l-3.500 15h-17Z" fill="' + P.fruit + '"/><path d="M-37-14h7l-2 15h-1.500Z" fill="#fff3cf" opacity=".45"/><ellipse cx="-25" cy="-14" rx="12" ry="2.600" fill="' + S + '"/><ellipse cx="-27" cy="-14.400" rx="6" ry="1.100" fill="' + P.ripple + '" opacity=".8"/><path d="M-37-14q12-13 24 0" fill="none" stroke="' + M + '" stroke-width="1.400"/>' +
         '<path d="M-41-2l-4-3M-9-2l4-3M-25 4v3" stroke="' + S + '" stroke-width="1.300" opacity=".8"/></g>';
     }
 
