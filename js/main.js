@@ -10,6 +10,7 @@
   if (config.charityNumber) {
     $('#charity-line').textContent = 'Registered charity in the UK, no. ' + config.charityNumber;
     $('#charity-hero').textContent = 'UK registered charity · No. ' + config.charityNumber;
+    $('#charity-foot').textContent = 'No. ' + config.charityNumber;
   }
 
   /* ---------- Illustrations ---------- */
@@ -145,7 +146,6 @@
     status.focus();
   };
 
-  var phoneLink = '<a href="tel:+447734396253">07734 396253</a>';
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
@@ -154,7 +154,7 @@
     if (!validate()) return;
 
     if (!config.formAccessKey) {
-      showStatus('error', '<strong>Our online form is not connected yet.</strong> Please call us on ' + phoneLink + ' and we will be glad to help.');
+      showStatus('error', '<strong>Our online form is not connected yet.</strong> Please try again soon.');
       return;
     }
 
@@ -174,7 +174,7 @@
         showStatus('success', '<strong>Thank you. Your message has been sent.</strong> One of our trustees will be in touch with you soon.');
       })
       .catch(function () {
-        showStatus('error', '<strong>Sorry, your message could not be sent.</strong> Please try again, or call us on ' + phoneLink + '.');
+        showStatus('error', '<strong>Sorry, your message could not be sent.</strong> Please check your connection and try again in a moment.');
       })
       .then(function () {
         submitBtn.disabled = false;
