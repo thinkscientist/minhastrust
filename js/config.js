@@ -13,12 +13,12 @@ window.SITE_CONFIG = {
    *   b) They email you an "access key". Paste it between the quotes below.
    * The key is safe to publish; the email address itself never appears on the site.
    */
-  formAccessKey: "",
+  formAccessKey: "a2538af7-79f7-4ca5-b14f-2cc43891ddbc",
 
   /*
    * 2. CHARITY NUMBER
    * Put the registered charity number between the quotes (e.g. "1234567").
    * While this is empty the footer simply says "Registered charity in the UK".
    */
-  charityNumber: ""
+  charityNumber: "1109321"
 };
