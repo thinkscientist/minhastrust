@@ -123,11 +123,11 @@ svg { display: block; }
 .ring path[pathLength] { stroke-dasharray: 1; stroke-dashoffset: 0; }
 .tw { animation: twinkle 5s ease-in-out infinite; }
 .drip { animation: drip 1.1s linear infinite; }
-.flow { animation: flow 2.6s linear infinite; }
+.rip { animation: ripple 4s linear infinite; }
 @keyframes spin { to { transform: rotate(var(--turn)); } }
 @keyframes twinkle { 50% { opacity: .15; } }
 @keyframes drip { to { stroke-dashoffset: -11; } }
-@keyframes flow { to { stroke-dashoffset: -260; } }
+@keyframes ripple { 0% { opacity: 0; transform: translate(0, 0); } 25% { opacity: .9; } 75% { opacity: .7; } 100% { opacity: 0; transform: translate(var(--dx), var(--dy)); } }
 
 .play .stage h1 .w { animation: rise 1.1s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(.2s + var(--i) * .1s); }
 .play .fade { animation: fade 1.1s ease both; animation-delay: var(--d, 0s); }

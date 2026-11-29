@@ -18,7 +18,7 @@
       far: { base: '#123b31', shade: '#0d2f27', snow: '#3f8069', snowShade: '#2b6352' },
       near: { base: '#0e342b', shade: '#0a2821', snow: '#357460', snowShade: '#255a49' },
       hills: [['#12463a', '#0d342b'], ['#0e392f', '#092a22'], ['#0a2c24', '#061e18'], ['#07221b', '#020e0b']], line: '#1f6650',
-      stream: ['#e6d39c', '#b99f5f'], ripple: '#fff6d8', wall: '#071a16', wallLit: '#0f2f28', roof: '#03100d', win: '#f8cf6a',
+      stream: ['#b5dccb', '#5ea698', '#2a6f69'], ripple: '#effff7', wall: '#071a16', wallLit: '#0f2f28', roof: '#03100d', win: '#f8cf6a',
       metal: '#03120f', metalLit: '#14402f', leaf: ['#051b16', '#0b2c24', '#14463a'], fruit: '#cda653', grass: '#0f3a2e', stone: '#0f3a2e'
     },
     dawn: {
@@ -26,7 +26,7 @@
       far: { base: '#84a98b', shade: '#6f977b', snow: '#fdf3d2', snowShade: '#e3d5a9' },
       near: { base: '#538a6c', shade: '#42775c', snow: '#f9ebc3', snowShade: '#d9c997' },
       hills: [['#4d8a6a', '#377257'], ['#357158', '#245a46'], ['#225745', '#15433a'], ['#12403300', '#0a2a22']], line: '#69a17f',
-      stream: ['#fff4cc', '#e7d195'], ripple: '#ffffff', wall: '#123a30', wallLit: '#2c5e4c', roof: '#082820', win: '#ffd978',
+      stream: ['#fbeec2', '#a9d3c2', '#4c9a90'], ripple: '#ffffff', wall: '#123a30', wallLit: '#2c5e4c', roof: '#082820', win: '#ffd978',
       metal: '#0a2a22', metalLit: '#2f6a52', leaf: ['#0b2e25', '#1b5a46', '#3f7d5f'], fruit: '#ecc766', grass: '#0d3329', stone: '#2c5e4c'
     },
     day: {
@@ -34,7 +34,7 @@
       far: { base: '#a6c6aa', shade: '#92b69a', snow: '#fffcee', snowShade: '#e4e6d0' },
       near: { base: '#80b091', shade: '#6d9f80', snow: '#fef9e5', snowShade: '#dde0c8' },
       hills: [['#6ea680', '#548e6a'], ['#4d8a6a', '#39745a'], ['#2f6a52', '#215543'], ['#1b5a46', '#123d30']], line: '#86bb96',
-      stream: ['#ffffff', '#e4eecf'], ripple: '#ffffff', wall: '#e6d7ae', wallLit: '#f8eed0', roof: '#a9822f', win: '#17503f',
+      stream: ['#e6f5ec', '#8fcabe', '#58a79d'], ripple: '#ffffff', wall: '#e6d7ae', wallLit: '#f8eed0', roof: '#a9822f', win: '#17503f',
       metal: '#123d30', metalLit: '#3f7d5f', leaf: ['#174a39', '#2f6a52', '#5c9671'], fruit: '#cda653', grass: '#174a39', stone: '#39745a'
     }
   };
@@ -198,13 +198,32 @@
         '<path d="M-41-2l-4-3M-9-2l4-3M-25 4v3" stroke="' + S + '" stroke-width="1.300" opacity=".8"/></g>';
     }
 
+    /* a meandering stream: built from a centre line and a width, so ripples can be placed on the water */
     function stream() {
-      var cx = W * (o.streamX == null ? 0.56 : o.streamX), y0 = layers[0](cx) + 2 * u, hh = H - y0, w = W > H ? H * 0.5 : W;
-      function q(a, b) { return f(cx + a * w) + ' ' + f(y0 + b * hh); }
-      var edge = 'M' + q(0, 0) + 'C' + q(-0.1, 0.12) + ' ' + q(-0.2, 0.16) + ' ' + q(-0.12, 0.28) + 'S' + q(0.14, 0.4) + ' ' + q(0.08, 0.56) + 'S' + q(-0.26, 0.74) + ' ' + q(-0.3, 1) + 'L' + q(-0.04, 1) + 'C' + q(-0.02, 0.8) + ' ' + q(0.24, 0.7) + ' ' + q(0.24, 0.54) + 'S' + q(-0.02, 0.36) + ' ' + q(-0.04, 0.27) + 'S' + q(0.04, 0.1) + ' ' + q(0.03, 0) + 'Z';
-      var mid = 'M' + q(0.015, 0.02) + 'C' + q(-0.03, 0.12) + ' ' + q(-0.12, 0.18) + ' ' + q(-0.08, 0.28) + 'S' + q(0.19, 0.42) + ' ' + q(0.16, 0.56) + 'S' + q(-0.12, 0.76) + ' ' + q(-0.17, 1);
-      return '<path d="' + edge + '" fill="' + lin('st', [[0, P.stream[0]], [1, P.stream[1]]], y0, H) + '" stroke="' + P.hills[3][1] + '" stroke-width="' + f(1.2 * u) + '" stroke-opacity=".35"/>' +
-        '<path class="flow" d="' + mid + '" fill="none" stroke="' + P.ripple + '" stroke-width="' + f(1.6 * u) + '" stroke-dasharray="' + f(9 * u) + ' ' + f(17 * u) + '" stroke-linecap="round" opacity=".75"/>';
+      var cx = W * (o.streamX == null ? 0.56 : o.streamX), y0 = layers[0](cx) + 2 * u, hh = H - y0, w = W > H ? H * 0.5 : W, N = 64, k, t;
+      function mid(t) { return [cx + w * (-0.17 * t + 0.15 * Math.sin(t * 6.6 + 0.5) * (0.3 + 0.7 * t)), y0 + t * hh]; }
+      function half(t) { return w * (0.012 + 0.125 * Math.pow(t, 1.25)); }
+      function outline(scale) {
+        var L = [], R = [];
+        for (k = 0; k <= N; k++) { t = k / N; var m = mid(t), hw = half(t) * scale; L.push(f(m[0] - hw) + ' ' + f(m[1])); R.unshift(f(m[0] + hw) + ' ' + f(m[1])); }
+        return 'M' + L.join('L') + 'L' + R.join('L') + 'Z';
+      }
+      var stops = P.stream.map(function (c, n) { return [n / (P.stream.length - 1), c]; });
+      var out = '<path d="' + outline(1.12) + '" fill="' + P.hills[3][1] + '" opacity=".35"/>' +
+        '<path d="' + outline(1) + '" fill="' + lin('st', stops, y0, H) + '"/>' +
+        '<path d="' + outline(0.5) + '" fill="' + P.ripple + '" opacity=".16"/>';
+      var rr = rng(seed * 13 + 6);
+      for (k = 0; k < 34; k++) {
+        t = 0.06 + Math.pow(rr(), 0.7) * 0.9;
+        var m = mid(t), m2 = mid(Math.min(1, t + 0.02)), hw = half(t), len = hw * (0.3 + rr() * 0.45), x = m[0] + (rr() - 0.5) * 1.3 * hw - len / 2, y = m[1];
+        var dl = Math.hypot(m2[0] - m[0], m2[1] - m[1]) || 1, travel = (6 + 20 * t) * u;
+        out += '<path class="rip" style="--dx:' + f((m2[0] - m[0]) / dl * travel) + 'px;--dy:' + f((m2[1] - m[1]) / dl * travel) + 'px;animation-duration:' + f(2.6 + rr() * 2.4) + 's;animation-delay:-' + f(rr() * 5) + 's" d="M' + f(x) + ' ' + f(y) + 'q' + f(len / 2) + ' ' + f(len * 0.22) + ' ' + f(len) + ' 0" fill="none" stroke="' + P.ripple + '" stroke-width="' + f((0.7 + t * 0.9) * u) + '" stroke-linecap="round" opacity=".8"/>';
+      }
+      for (k = 0; k < 5; k++) {
+        t = 0.3 + rr() * 0.65; var g = mid(t), gx = g[0] + (rr() - 0.5) * half(t), q = (2 + rr() * 2.2) * u;
+        out += '<path class="tw" style="animation-delay:-' + f(rr() * 5) + 's;animation-duration:' + f(2 + rr() * 2) + 's" d="M' + f(gx) + ' ' + f(g[1] - q) + 'Q' + f(gx) + ' ' + f(g[1]) + ' ' + f(gx + q) + ' ' + f(g[1]) + 'Q' + f(gx) + ' ' + f(g[1]) + ' ' + f(gx) + ' ' + f(g[1] + q) + 'Q' + f(gx) + ' ' + f(g[1]) + ' ' + f(gx - q) + ' ' + f(g[1]) + 'Q' + f(gx) + ' ' + f(g[1]) + ' ' + f(gx) + ' ' + f(g[1] - q) + 'Z" fill="' + P.ripple + '"/>';
+      }
+      return out;
     }
 
     var hs = rng(seed * 13 + 4);
