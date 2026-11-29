@@ -9,7 +9,24 @@
   $('#year').textContent = new Date().getFullYear();
   if (config.charityNumber) {
     $('#charity-line').textContent = 'Registered charity in the UK, no. ' + config.charityNumber;
+    $('#charity-hero').textContent = 'UK registered charity · No. ' + config.charityNumber;
   }
+
+  /* ---------- Illustrations ---------- */
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (window.MinhasScene) {
+    window.MinhasScene.hero($('#arch'));
+    $$('[data-mini]').forEach(function (el) { window.MinhasScene.mini(el, el.getAttribute('data-mini')); });
+  }
+
+  /* ---------- Night turns to dawn as the page scrolls ---------- */
+  var setDawn = function () {
+    var p = calm ? 0 : Math.max(0, Math.min(1, window.scrollY / (window.innerHeight * 0.62)));
+    document.documentElement.style.setProperty('--p', p.toFixed(4));
+  };
+  setDawn();
+  window.addEventListener('scroll', setDawn, { passive: true });
+  window.addEventListener('resize', setDawn);
 
   /* ---------- Header: shadow on scroll ---------- */
   var header = $('.site-header');
@@ -43,7 +60,7 @@
 
   /* ---------- Reveal on scroll ---------- */
   var reveals = $$('.reveal');
-  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  if ('IntersectionObserver' in window && !calm) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (!entry.isIntersecting) return;

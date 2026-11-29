@@ -27,6 +27,7 @@ Any static host works. Upload the folder as-is to GitHub Pages, Netlify or Cloud
 | --- | --- |
 | Text, sections, contact details | `index.html` |
 | Colours, fonts, layout | `css/styles.css` (colours are at the top under `:root`) |
+| The illustrations inside the arches | `js/scene.js` |
 | Form key and charity number | `js/config.js` |
 | Logo, favicon, share image | `assets/` |
 
