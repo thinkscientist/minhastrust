@@ -126,7 +126,11 @@ h1, h2, h3, .section-title { font-family: var(--font-display); font-weight: 500;
 
 /* ---------- Header ---------- */
 .site-header { position: sticky; top: 0; z-index: 100; background: var(--green-900); color: var(--cream); border-bottom: 1px solid rgba(230, 207, 148, .14); transition: box-shadow .25s, background-color .25s; }
-.site-header.is-scrolled { background: rgba(12, 47, 38, .94); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 10px 30px -18px rgba(0, 0, 0, .7); }
+/* The blur lives on a pseudo-element: a backdrop-filter on the header itself would
+   trap the fixed-position mobile menu inside the header's own height. */
+.site-header::before { content: ''; position: absolute; inset: 0; z-index: -1; opacity: 0; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); transition: opacity .25s; pointer-events: none; }
+.site-header.is-scrolled { background: rgba(12, 47, 38, .94); box-shadow: 0 10px 30px -18px rgba(0, 0, 0, .7); }
+.site-header.is-scrolled::before { opacity: 1; }
 .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 1.500rem; min-height: var(--header-h); }
 
 .brand { display: inline-flex; align-items: center; gap: .750rem; text-decoration: none; color: var(--cream); }
